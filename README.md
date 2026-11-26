@@ -35,9 +35,39 @@ Streamlit : chargement PDF · questions · réponses · sources · figures
 | 5. Interface                 | `app.py` (Streamlit) |
 | 6. Agentique LangChain       | `agent.py` (outils, gestion du contexte, repli RAG) |
 
-Les métadonnées de chaque élément sont : `doc_id`, `doc_version` (sha256), `file_name`, `page`,
+Les métadonnées de chaque élément sont : `source_doc` (identifiant du document ; la clé `doc_id` est réservée par LlamaIndex), `doc_version` (sha256), `file_name`, `page`,
 `element_id` (ex. `attention_is_all_you_need:p8:table1`), `element_type` (`text|table|image`),
 `equipment_type`, `access_level`, ainsi que `image_path` et `caption` pour les figures.
+
+## Démonstration
+
+Captures prises sur l'article *Attention Is All You Need*, indexé localement. Le LLM est `qwen2.5:3b` via Ollama, sur CPU.
+
+### Question en mode agent, avec réponse sourcée
+
+Question : *How many attention heads does the base model use?*
+
+L'agent appelle lui-même ses outils de recherche, puis répond **h = 8 têtes** en citant ses sources : [S1] page 5 et [S2] page 4. Le bloc « Sources » affiche les extraits cités (✅), leur page, leur identifiant et leur score.
+
+![Question en mode agent avec réponse sourcée](docs/screenshots/01_question_agent.png)
+
+### Barre latérale : document, VLM et mode de réponse
+
+Elle permet de charger un PDF ou l'exemple fourni, d'activer la description des images par le VLM, de choisir le document interrogé, et de passer du mode **Agent** au mode **RAG direct**.
+
+<img src="docs/screenshots/02_barre_laterale.png" alt="Barre latérale de MaintiDoc" width="320">
+
+### Contenu extrait : images
+
+Les 3 images de l'article sont extraites avec leur identifiant, leur page et leur légende ; ici la Figure 1 (architecture du Transformer, page 3). La mention `caption_only` indique que l'image a été indexée avec la légende du PDF, sans description par le VLM.
+
+![Images extraites du PDF](docs/screenshots/03_contenu_extrait_images.png)
+
+### Contenu extrait : texte par page
+
+Le texte de chaque page est conservé, et l'outil `read_page` de l'agent l'utilise pour relire une page entière.
+
+![Texte extrait page par page](docs/screenshots/04_texte_par_page.png)
 
 ## Installation
 
