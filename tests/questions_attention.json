@@ -1,0 +1,14 @@
+[
+  {"id": "q01", "question": "Combien de têtes d'attention utilise le modèle de base ?", "expected_pages": [5], "expected_type": "text", "answer_contains": ["8"]},
+  {"id": "q02", "question": "Quelle est la dimension d_model du Transformer de base ?", "expected_pages": [3, 5], "expected_type": "text", "answer_contains": ["512"]},
+  {"id": "q03", "question": "Quel optimiseur est utilisé et avec quels hyperparamètres β1, β2 ?", "expected_pages": [7], "expected_type": "text", "answer_contains": ["Adam", "0.98"]},
+  {"id": "q04", "question": "Combien de warmup steps sont utilisés pour le learning rate ?", "expected_pages": [7], "expected_type": "text", "answer_contains": ["4000"]},
+  {"id": "q05", "question": "Sur quel matériel le modèle a-t-il été entraîné ?", "expected_pages": [7, 8], "expected_type": "text", "answer_contains": ["P100"]},
+  {"id": "q06", "question": "Quel score BLEU obtient le Transformer big en anglais-allemand ?", "expected_pages": [8], "expected_type": "table", "answer_contains": ["28.4"]},
+  {"id": "q07", "question": "Quelle est la complexité par couche de la self-attention comparée aux couches récurrentes ?", "expected_pages": [6], "expected_type": "table", "answer_contains": ["n"]},
+  {"id": "q08", "question": "Quel taux de dropout est utilisé pour le modèle de base ?", "expected_pages": [7, 8], "expected_type": "text", "answer_contains": ["0.1"]},
+  {"id": "q09", "question": "Montre-moi le schéma de l'architecture du Transformer (encodeur et décodeur).", "expected_pages": [3], "expected_type": "image", "answer_contains": []},
+  {"id": "q10", "question": "Que représente la figure sur la Scaled Dot-Product Attention et la Multi-Head Attention ?", "expected_pages": [4], "expected_type": "image", "answer_contains": []},
+  {"id": "q11", "question": "Quel est l'effet de la variation du nombre de têtes d'attention dans le tableau des variantes ?", "expected_pages": [9], "expected_type": "table", "answer_contains": []},
+  {"id": "q12", "question": "Quelle est la pression de service maximale de la pompe hydraulique ?", "expected_pages": [], "expected_type": "none", "answer_contains": [], "note": "question hors corpus : l'assistant doit dire qu'il ne sait pas"}
+]

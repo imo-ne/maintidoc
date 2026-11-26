@@ -1,0 +1,26 @@
+# Python 3.10 – 3.12
+# --- Extraction & indexation (LlamaIndex + PGVector) ---
+llama-index-core>=0.12,<0.15
+llama-index-readers-file>=0.4
+llama-index-vector-stores-postgres>=0.4
+llama-index-embeddings-huggingface>=0.5
+pymupdf>=1.24
+psycopg2-binary>=2.9
+asyncpg>=0.29
+sqlalchemy>=2.0
+
+# --- Images (CLIP) ---
+sentence-transformers>=3.0
+pillow>=10.0
+
+# --- LLM / agent (Ollama + LangChain) ---
+ollama>=0.4
+langchain>=1.0
+langchain-core>=1.0
+langchain-ollama>=1.0
+langgraph>=1.0
+
+# --- UI & utilitaires ---
+streamlit>=1.40
+python-dotenv>=1.0
+pydantic>=2.7
